@@ -43,7 +43,7 @@ h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--card);border:1px solid var(--a);color:var(--fg);padding:10px 16px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center;z-index:9}
 #toast.s{opacity:1;transform:translate(-50%,0)}
 .pn{display:none}.pn.on{display:block}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.72}
 .it{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 18%,transparent) var(--pr,0%),transparent var(--pr,0%)),var(--card)}
 .ch{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-top:10px}
 .ch canvas{width:100%;height:90px;display:block;margin-top:6px}
@@ -144,7 +144,7 @@ function draw(){
  const g=gain();set($("#pi"),`<b>Datacenter bouwen</b><br><span class="mut">Verkoop alles en ontvang <b>${g}</b> AI-tokens (🧠). Elke token geeft blijvend +15% inkomsten. Je hebt er nu ${s.tok}. Dit run verdiend: $${F(s.run)}.</span>`);$("#pb").disabled=g<1;
  set($("#al"),`<div class="mut" style="margin-bottom:8px">Elke prestatie geeft +2% inkomsten (${s.ach.length}/${A.length}).</div>`+A.map((a,i)=>`<span class="ach ${s.ach.includes(i)?"on":""}">🏆 ${a[0]}</span>`).join(""));
 }
-const HU=[150,170,200,230,270,310,340,30];let hist=[],ht=0,rk="",pt=[],curHu=150;
+const HU=[150,170,200,230,270,310,340,30];let hist=[],ht=0,rk="",pt=[],mx=[],curHu=150;
 const cv=$("#chart"),cx=cv.getContext("2d"),bg=$("#bg"),bx=bg.getContext("2d");
 function rs(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;bg.width=innerWidth;bg.height=innerHeight}
 addEventListener("resize",rs);rs();
@@ -152,7 +152,29 @@ function chart(){const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);if(hist.leng
  const g=cx.createLinearGradient(0,0,0,h);g.addColorStop(0,`hsl(${curHu} 90% 55% / .45)`);g.addColorStop(1,`hsl(${curHu} 90% 55% / 0)`);
  cx.beginPath();P.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.lineTo(P[P.length-1][0],h);cx.lineTo(P[0][0],h);cx.closePath();cx.fillStyle=g;cx.fill();
  cx.beginPath();P.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.strokeStyle=`hsl(${curHu} 90% 60%)`;cx.lineWidth=2.5*(devicePixelRatio||1);cx.shadowBlur=12;cx.shadowColor=`hsl(${curHu} 90% 60%)`;cx.stroke();cx.shadowBlur=0}
-function particles(dt,p){bx.clearRect(0,0,bg.width,bg.height);const n=Math.min(70,Math.floor(Math.log10(p+1)*9)),sp=1+Math.log10(p+1)/4;while(pt.length<n)pt.push({x:Math.random()*bg.width,y:bg.height*Math.random(),v:20+Math.random()*50,r:1+Math.random()*2});if(pt.length>n)pt.length=n;bx.shadowBlur=8;bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.fillStyle=`hsl(${curHu} 90% 60% / .5)`;pt.forEach(q=>{q.y-=q.v*dt*sp;if(q.y<-10){q.y=bg.height+10;q.x=Math.random()*bg.width}bx.fillRect(q.x,q.y,q.r*2,q.r*5)})}
+function particles(dt,p){bx.clearRect(0,0,bg.width,bg.height);
+ const cols=Math.max(12,Math.floor(bg.width/28));
+ if(mx.length!==cols)mx=Array.from({length:cols},(_,i)=>({x:i*28+14,y:Math.random()*bg.height,v:18+Math.random()*28,len:5+Math.floor(Math.random()*12)}));
+ bx.font="11px ui-monospace, SFMono-Regular, Consolas, monospace";bx.textAlign="center";
+ mx.forEach(q=>{q.y+=q.v*dt;if(q.y-bg.height/3>bg.height)q.y=-q.len*15-Math.random()*bg.height;
+  for(let j=0;j<q.len;j++){const y=q.y-j*15;if(y<0||y>bg.height)continue;
+   const chars="0123456789abcdef",c=chars[Math.floor(Math.random()*chars.length)];
+   bx.fillStyle=j===0?`hsl(${(curHu+55)%360} 100% 82% / .78)`:`hsl(${curHu} 90% 60% / ${Math.max(.025,.24-j*.018)})`;
+   bx.fillText(j===0?"0"+c:c,q.x,y)}});
+ const n=Math.min(70,Math.floor(Math.log10(p+1)*9)),sp=1+Math.log10(p+1)/4;
+ while(pt.length<n)pt.push({x:Math.random()*bg.width,y:bg.height*Math.random(),v:20+Math.random()*50,r:1+Math.random()*2});if(pt.length>n)pt.length=n;
+ bx.shadowBlur=8;bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.fillStyle=`hsl(${curHu} 90% 60% / .5)`;pt.forEach(q=>{q.y-=q.v*dt*sp;if(q.y<-10){q.y=bg.height+10;q.x=Math.random()*bg.width}bx.fillRect(q.x,q.y,q.r*2,q.r*5)});
+ const t=performance.now()/1000,travel=Math.min(180,bg.width*.18),x=bg.width/2+Math.sin(t*.18)*travel,y=Math.max(92,bg.height*.14)+Math.sin(t*.7)*12;
+ bx.save();bx.translate(x,y);bx.rotate(Math.sin(t*.12)*.025);const s=Math.min(1,Math.max(.65,bg.width/800));
+ bx.scale(s,s);bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.shadowBlur=28;
+ bx.fillStyle=`hsl(${curHu} 35% 12% / .82)`;bx.strokeStyle=`hsl(${curHu} 90% 65%)`;bx.lineWidth=2;
+ bx.beginPath();bx.roundRect(-70,-44,140,88,18);bx.fill();bx.stroke();
+ bx.shadowBlur=10;bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 65% / .9)`;bx.beginPath();bx.moveTo(-70,-18);bx.lineTo(-84,-18);bx.moveTo(-70,-5);bx.lineTo(-84,-5);bx.moveTo(-70,8);bx.lineTo(-84,8);bx.moveTo(-70,21);bx.lineTo(-84,21);bx.moveTo(70,-18);bx.lineTo(84,-18);bx.moveTo(70,-5);bx.lineTo(84,-5);bx.moveTo(70,8);bx.lineTo(84,8);bx.moveTo(70,21);bx.lineTo(84,21);bx.stroke();
+ bx.strokeStyle=`hsl(${curHu} 90% 65% / .9)`;bx.beginPath();bx.arc(-25,0,22,0,Math.PI*2);bx.stroke();bx.beginPath();bx.arc(25,0,22,0,Math.PI*2);bx.stroke();
+ bx.rotate(t*.7);bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 70%)`;bx.lineWidth=3;[0,45,90,135].forEach(a=>{bx.beginPath();bx.moveTo(Math.cos(a*Math.PI/180)*6,Math.sin(a*Math.PI/180)*6);bx.lineTo(Math.cos(a*Math.PI/180)*20,Math.sin(a*Math.PI/180)*20);bx.stroke()});bx.rotate(-t*.7);
+ bx.shadowBlur=8;bx.fillStyle=`hsl(${curHu} 100% 72%)`;bx.font="800 12px system-ui, sans-serif";bx.textAlign="center";bx.fillText("IDLE GPU",-25,5);bx.fillText("IDLE GPU",25,5);
+ bx.fillStyle=`hsl(${(curHu+55)%360} 100% 82% / .9)`;bx.font="9px ui-monospace, Consolas, monospace";
+ const hash=((Math.floor(t*2)*2654435761)>>>0).toString(16).padStart(8,"0");bx.fillText("0x"+hash,0,37);bx.restore()}
 function vis(dt){
  const p=prod();let top=-1;s.g.forEach((n,i)=>{if(n>0)top=i});curHu=HU[Math.max(0,top)];if(top!==ct){ct=top;$("#fans").innerHTML=card(Math.max(0,top))}
  const kk=s.k.map(x=>x>0?1:0).join("");if(kk!==ck2){ck2=kk;$("#cl").innerHTML=cool()}
