@@ -2,6 +2,9 @@
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Idle GPU</title>
+<link rel="icon" type="image/png" href="logo.png?v=1">
+<link rel="apple-touch-icon" href="logo.png?v=1">
+<meta name="theme-color" content="#070a14">
 <style>
 :root{--bg:#eef1f8;--card:#fff;--card2:#e6eaf4;--fg:#101528;--mut:#5b6580;--a:#00a37a;--b:#6a4cff;--bd:#d3d9e8;--hot:#e5365d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070a14;--card:#0f1426;--card2:#161d36;--fg:#e8ecff;--mut:#8590b3;--a:#22f0b0;--b:#8b6dff;--bd:#222b4a;--hot:#ff4d7d}}
@@ -58,6 +61,10 @@ h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)
 #toast.s{opacity:1;transform:translate(-50%,0)}
 .pn{display:none}.pn.on{display:block}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.72}
+#logoBg{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+#logoBg img{position:absolute;top:20vh;left:min(calc(50% + 420px),calc(100% - 130px));width:min(175px,24vw);height:auto;opacity:.22;mix-blend-mode:screen;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--a) 25%,transparent));animation:logoDrift 12s ease-in-out infinite alternate}
+@keyframes logoDrift{from{transform:translate(-50%,-12px) rotate(-1deg)}to{transform:translate(calc(-50% + 32px),18px) rotate(1deg)}}
+@media (max-width:760px){#logoBg img{top:20vh;left:76%;width:40vw;opacity:.06}}
 .it{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 18%,transparent) var(--pr,0%),transparent var(--pr,0%)),var(--card)}
 .ch{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-top:10px}
 .ch canvas{width:100%;height:90px;display:block;margin-top:6px}
@@ -84,7 +91,7 @@ h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)
 @keyframes boostPulse{to{filter:drop-shadow(0 0 36px var(--a)) saturate(1.25)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head>
-<body><canvas id="bg"></canvas><main>
+<body><canvas id="bg"></canvas><div id="logoBg" aria-hidden="true"><img src="logo.png" alt=""></div><main>
 <div class="top"><div><div class="cash" id="cash">$0</div><div class="mut" id="ps">$0/s</div></div><div class="mut" id="tk" style="text-align:right"></div></div>
 <div id="ev" class="ev" hidden><span id="et"></span><button id="eb"></button></div>
 <div class="hero" id="hero" data-hot="0">
@@ -183,19 +190,7 @@ function particles(dt,p){bx.clearRect(0,0,bg.width,bg.height);
  const n=Math.min(70,Math.floor(Math.log10(p+1)*9)),sp=1+Math.log10(p+1)/4;
  while(pt.length<n)pt.push({x:Math.random()*bg.width,y:bg.height*Math.random(),v:20+Math.random()*50,r:1+Math.random()*2});if(pt.length>n)pt.length=n;
  bx.shadowBlur=8;bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.fillStyle=`hsl(${curHu} 90% 60% / .5)`;pt.forEach(q=>{q.y-=q.v*dt*sp;if(q.y<-10){q.y=bg.height+10;q.x=Math.random()*bg.width}bx.fillRect(q.x,q.y,q.r*2,q.r*5)});
- const t=performance.now()/1000,travel=Math.min(150,bg.width*.16),x=bg.width/2+Math.sin(t*.14)*travel,y=Math.max(82,bg.height*.12)+Math.sin(t*.5)*8;
- bx.save();bx.translate(x,y);bx.rotate(Math.sin(t*.1)*.018);const s=Math.min(.62,Math.max(.48,bg.width/1000));
- bx.scale(s,s);bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.shadowBlur=24;
- bx.fillStyle=`hsl(${curHu} 35% 12% / .82)`;bx.strokeStyle=`hsl(${curHu} 90% 65%)`;bx.lineWidth=2;
- bx.beginPath();bx.roundRect(-58,-34,116,68,16);bx.fill();bx.stroke();
- bx.shadowBlur=8;bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 65% / .9)`;bx.beginPath();bx.moveTo(-58,-15);bx.lineTo(-72,-15);bx.moveTo(-58,-5);bx.lineTo(-72,-5);bx.moveTo(-58,5);bx.lineTo(-72,5);bx.moveTo(58,-15);bx.lineTo(72,-15);bx.moveTo(58,-5);bx.lineTo(72,-5);bx.moveTo(58,5);bx.lineTo(72,5);bx.stroke();
- bx.strokeStyle=`hsl(${curHu} 90% 65% / .95)`;bx.lineWidth=2;bx.beginPath();bx.arc(-28,-8,14,0,Math.PI*2);bx.stroke();
- bx.rotate(t*.55);bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 70%)`;bx.lineWidth=2;[0,60,120].forEach(a=>{bx.beginPath();bx.moveTo(-28+Math.cos(a*Math.PI/180)*3,-8+Math.sin(a*Math.PI/180)*3);bx.lineTo(-28+Math.cos(a*Math.PI/180)*11,-8+Math.sin(a*Math.PI/180)*11);bx.stroke()});bx.rotate(-t*.55);
- bx.strokeStyle=`hsl(${curHu} 90% 65% / .95)`;bx.beginPath();bx.arc(28,-8,14,0,Math.PI*2);bx.stroke();
- bx.rotate(-t*.55);bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 70%)`;bx.lineWidth=2;[0,60,120].forEach(a=>{bx.beginPath();bx.moveTo(28+Math.cos(a*Math.PI/180)*3,-8+Math.sin(a*Math.PI/180)*3);bx.lineTo(28+Math.cos(a*Math.PI/180)*11,-8+Math.sin(a*Math.PI/180)*11);bx.stroke()});bx.rotate(t*.55);
- bx.shadowBlur=6;bx.fillStyle=`hsl(${curHu} 100% 72%)`;bx.font="800 11px system-ui, sans-serif";bx.textAlign="center";bx.fillText("IDLE GPU",0,22);
- bx.fillStyle=`hsl(${(curHu+55)%360} 100% 82% / .9)`;bx.font="8px ui-monospace, Consolas, monospace";
- const hash=((Math.floor(t*2)*2654435761)>>>0).toString(16).padStart(8,"0");bx.fillText("0x"+hash,0,31);bx.restore()}
+}
 function vis(dt){
  const p=prod();let top=-1;s.g.forEach((n,i)=>{if(n>0)top=i});curHu=HU[Math.max(0,top)];if(top!==ct){ct=top;$("#fans").innerHTML=card(Math.max(0,top))}
  const kk=s.k.join(",");if(kk!==ck2){ck2=kk;$("#cl").innerHTML=cool()}
