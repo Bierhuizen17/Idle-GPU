@@ -1,0 +1,4 @@
+Idle GPU
+
+Open index.html in je browser om te spelen. Geen installatie nodig.
+Je voortgang wordt automatisch opgeslagen in je browser (localStorage).
