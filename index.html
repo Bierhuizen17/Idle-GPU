@@ -14,6 +14,7 @@ main{max-width:620px;margin:0 auto;padding:14px}
 .cash{font-size:34px;font-weight:800;color:var(--a);text-shadow:0 0 18px color-mix(in srgb,var(--a) 55%,transparent);font-variant-numeric:tabular-nums;line-height:1}
 .mut{color:var(--mut);font-size:12px}
 .hero{position:relative;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:18px;padding:10px 10px 12px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.gpu-banner{position:relative;z-index:2;width:max-content;max-width:90%;margin:-2px auto 7px;padding:6px 12px;border:1px solid var(--a);border-radius:99px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--a);font-size:10px;font-weight:800;letter-spacing:1.5px;text-align:center;text-shadow:0 0 10px var(--a)}
 .hero:active svg{transform:scale(.985)}
 .hero svg{width:100%;height:auto;display:block;transition:transform .08s;filter:drop-shadow(0 0 var(--gl,8px) var(--a))}
 .hero[data-hot="1"] svg{filter:drop-shadow(0 0 var(--gl,8px) var(--hot))}
@@ -72,7 +73,8 @@ h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)
 <div class="top"><div><div class="cash" id="cash">$0</div><div class="mut" id="ps">$0/s</div></div><div class="mut" id="tk" style="text-align:right"></div></div>
 <div id="ev" class="ev" hidden><span id="et"></span><button id="eb"></button></div>
 <div class="hero" id="hero" data-hot="0">
-<svg viewBox="0 0 320 170" id="svg"><rect x="6" y="10" width="308" height="130" rx="14" fill="var(--card)" stroke="var(--a)" stroke-width="2"/><rect x="20" y="22" width="280" height="106" rx="8" fill="none" stroke="var(--b)" stroke-opacity=".5"/><rect class="rgb" x="6" y="10" width="308" height="130" rx="14" fill="none" stroke="var(--b)" stroke-width="3"/><rect x="40" y="140" width="240" height="14" rx="2" fill="var(--b)" fill-opacity=".6"/><g id="pins" stroke="var(--card)" stroke-width="2"></g><text id="lb" x="160" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--a)" letter-spacing="3">IDLE GPU · TAP TO COMPUTE</text><g id="fans"></g><g id="cl"></g></svg>
+<div class="gpu-banner" id="lb">GTX 1050 · START</div>
+<svg viewBox="0 0 320 170" id="svg"><rect x="6" y="10" width="308" height="130" rx="14" fill="var(--card)" stroke="var(--a)" stroke-width="2"/><rect x="20" y="22" width="280" height="106" rx="8" fill="none" stroke="var(--b)" stroke-opacity=".5"/><rect class="rgb" x="6" y="10" width="308" height="130" rx="14" fill="none" stroke="var(--b)" stroke-width="3"/><rect x="40" y="140" width="240" height="14" rx="2" fill="var(--b)" fill-opacity=".6"/><g id="pins" stroke="var(--card)" stroke-width="2"></g><text id="idleLb" x="160" y="160" text-anchor="middle" font-size="8" font-weight="700" fill="var(--mut)" letter-spacing="2">IDLE GPU · TIK OM TE REKENEN</text><g id="fans"></g><g id="cl"></g></svg>
 <div class="bar" id="hb"><i></i></div>
 <div class="row mut"><span id="ht">Hitte</span><span id="ck">Klik: $1</span></div>
 </div>
@@ -164,25 +166,27 @@ function particles(dt,p){bx.clearRect(0,0,bg.width,bg.height);
  const n=Math.min(70,Math.floor(Math.log10(p+1)*9)),sp=1+Math.log10(p+1)/4;
  while(pt.length<n)pt.push({x:Math.random()*bg.width,y:bg.height*Math.random(),v:20+Math.random()*50,r:1+Math.random()*2});if(pt.length>n)pt.length=n;
  bx.shadowBlur=8;bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.fillStyle=`hsl(${curHu} 90% 60% / .5)`;pt.forEach(q=>{q.y-=q.v*dt*sp;if(q.y<-10){q.y=bg.height+10;q.x=Math.random()*bg.width}bx.fillRect(q.x,q.y,q.r*2,q.r*5)});
- const t=performance.now()/1000,travel=Math.min(180,bg.width*.18),x=bg.width/2+Math.sin(t*.18)*travel,y=Math.max(92,bg.height*.14)+Math.sin(t*.7)*12;
- bx.save();bx.translate(x,y);bx.rotate(Math.sin(t*.12)*.025);const s=Math.min(1,Math.max(.65,bg.width/800));
- bx.scale(s,s);bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.shadowBlur=28;
+ const t=performance.now()/1000,travel=Math.min(150,bg.width*.16),x=bg.width/2+Math.sin(t*.14)*travel,y=Math.max(82,bg.height*.12)+Math.sin(t*.5)*8;
+ bx.save();bx.translate(x,y);bx.rotate(Math.sin(t*.1)*.018);const s=Math.min(.62,Math.max(.48,bg.width/1000));
+ bx.scale(s,s);bx.shadowColor=`hsl(${curHu} 90% 60%)`;bx.shadowBlur=24;
  bx.fillStyle=`hsl(${curHu} 35% 12% / .82)`;bx.strokeStyle=`hsl(${curHu} 90% 65%)`;bx.lineWidth=2;
- bx.beginPath();bx.roundRect(-70,-44,140,88,18);bx.fill();bx.stroke();
- bx.shadowBlur=10;bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 65% / .9)`;bx.beginPath();bx.moveTo(-70,-18);bx.lineTo(-84,-18);bx.moveTo(-70,-5);bx.lineTo(-84,-5);bx.moveTo(-70,8);bx.lineTo(-84,8);bx.moveTo(-70,21);bx.lineTo(-84,21);bx.moveTo(70,-18);bx.lineTo(84,-18);bx.moveTo(70,-5);bx.lineTo(84,-5);bx.moveTo(70,8);bx.lineTo(84,8);bx.moveTo(70,21);bx.lineTo(84,21);bx.stroke();
- bx.strokeStyle=`hsl(${curHu} 90% 65% / .9)`;bx.beginPath();bx.arc(-25,0,22,0,Math.PI*2);bx.stroke();bx.beginPath();bx.arc(25,0,22,0,Math.PI*2);bx.stroke();
- bx.rotate(t*.7);bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 70%)`;bx.lineWidth=3;[0,45,90,135].forEach(a=>{bx.beginPath();bx.moveTo(Math.cos(a*Math.PI/180)*6,Math.sin(a*Math.PI/180)*6);bx.lineTo(Math.cos(a*Math.PI/180)*20,Math.sin(a*Math.PI/180)*20);bx.stroke()});bx.rotate(-t*.7);
- bx.shadowBlur=8;bx.fillStyle=`hsl(${curHu} 100% 72%)`;bx.font="800 12px system-ui, sans-serif";bx.textAlign="center";bx.fillText("IDLE GPU",-25,5);bx.fillText("IDLE GPU",25,5);
- bx.fillStyle=`hsl(${(curHu+55)%360} 100% 82% / .9)`;bx.font="9px ui-monospace, Consolas, monospace";
- const hash=((Math.floor(t*2)*2654435761)>>>0).toString(16).padStart(8,"0");bx.fillText("0x"+hash,0,37);bx.restore()}
+ bx.beginPath();bx.roundRect(-58,-34,116,68,16);bx.fill();bx.stroke();
+ bx.shadowBlur=8;bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 65% / .9)`;bx.beginPath();bx.moveTo(-58,-15);bx.lineTo(-72,-15);bx.moveTo(-58,-5);bx.lineTo(-72,-5);bx.moveTo(-58,5);bx.lineTo(-72,5);bx.moveTo(58,-15);bx.lineTo(72,-15);bx.moveTo(58,-5);bx.lineTo(72,-5);bx.moveTo(58,5);bx.lineTo(72,5);bx.stroke();
+ bx.strokeStyle=`hsl(${curHu} 90% 65% / .95)`;bx.lineWidth=2;bx.beginPath();bx.arc(-28,-8,14,0,Math.PI*2);bx.stroke();
+ bx.rotate(t*.55);bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 70%)`;bx.lineWidth=2;[0,60,120].forEach(a=>{bx.beginPath();bx.moveTo(-28+Math.cos(a*Math.PI/180)*3,-8+Math.sin(a*Math.PI/180)*3);bx.lineTo(-28+Math.cos(a*Math.PI/180)*11,-8+Math.sin(a*Math.PI/180)*11);bx.stroke()});bx.rotate(-t*.55);
+ bx.strokeStyle=`hsl(${curHu} 90% 65% / .95)`;bx.beginPath();bx.arc(28,-8,14,0,Math.PI*2);bx.stroke();
+ bx.rotate(-t*.55);bx.strokeStyle=`hsl(${(curHu+55)%360} 90% 70%)`;bx.lineWidth=2;[0,60,120].forEach(a=>{bx.beginPath();bx.moveTo(28+Math.cos(a*Math.PI/180)*3,-8+Math.sin(a*Math.PI/180)*3);bx.lineTo(28+Math.cos(a*Math.PI/180)*11,-8+Math.sin(a*Math.PI/180)*11);bx.stroke()});bx.rotate(t*.55);
+ bx.shadowBlur=6;bx.fillStyle=`hsl(${curHu} 100% 72%)`;bx.font="800 11px system-ui, sans-serif";bx.textAlign="center";bx.fillText("IDLE GPU",0,22);
+ bx.fillStyle=`hsl(${(curHu+55)%360} 100% 82% / .9)`;bx.font="8px ui-monospace, Consolas, monospace";
+ const hash=((Math.floor(t*2)*2654435761)>>>0).toString(16).padStart(8,"0");bx.fillText("0x"+hash,0,31);bx.restore()}
 function vis(dt){
  const p=prod();let top=-1;s.g.forEach((n,i)=>{if(n>0)top=i});curHu=HU[Math.max(0,top)];if(top!==ct){ct=top;$("#fans").innerHTML=card(Math.max(0,top))}
  const kk=s.k.map(x=>x>0?1:0).join("");if(kk!==ck2){ck2=kk;$("#cl").innerHTML=cool()}
  const hs=$("#hero").style;hs.setProperty("--a",`hsl(${curHu} 90% 55%)`);hs.setProperty("--b",`hsl(${(curHu+60)%360} 85% 62%)`);
- $("#lb").textContent=top<0?"IDLE GPU · TIK OM TE REKENEN":G[top][0].toUpperCase()+" · ONLINE";
+ $("#lb").textContent=G[Math.max(0,top)][0].toUpperCase()+" · "+(top<0?"START":"ONLINE");
  $("#cm").textContent="$"+F(p)+"/s";
  ht+=dt;if(ht>2){ht=0;hist.push(p);if(hist.length>150)hist.shift()}
- chart();particles(dt,p);
+ chart();
  G.forEach((d,i)=>$("#g"+i).style.setProperty("--pr",Math.min(100,s.c/plan(d[1],1.15,s.g[i])[1]*100)+"%"));
  K.forEach((d,i)=>$("#k"+i).style.setProperty("--pr",Math.min(100,s.c/plan(d[1],1.2,s.k[i])[1]*100)+"%"));
  U.forEach((u,i)=>$("#u"+i).style.setProperty("--pr",s.u[i]?"100%":Math.min(100,s.c/u[2]*100)+"%"));
@@ -226,4 +230,7 @@ let last=Date.now();
 setInterval(()=>{const n=Date.now(),dt=Math.min((n-last)/1000,5);last=n;add((prod()+clk()*auto())*dt);A.forEach((a,i)=>{if(!s.ach.includes(i)&&a[1]()){s.ach.push(i);toast("🏆 "+a[0])}});draw();vis(dt);evTick(dt)},100);
 setInterval(save,5000);document.addEventListener("visibilitychange",save);
 draw();
+let bgFrame=performance.now();
+function animateBackground(now){const dt=Math.min((now-bgFrame)/1000,.05);bgFrame=now;particles(dt,prod());requestAnimationFrame(animateBackground)}
+requestAnimationFrame(animateBackground);
 </script></body></html>
